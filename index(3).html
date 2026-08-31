@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Textile Sourcing Company | Capacitación de Vacaciones</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f5f7fb;color:#263238}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17324d,#3b6b86);padding:20px}
+.card{background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:35px;max-width:430px;width:100%}
+.logo{width:62px;height:62px;border-radius:16px;background:#17324d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;margin-bottom:20px}
+h1,h2,h3{margin-top:0;color:#17324d}.muted{color:#667085}.demo{background:#eef6f8;border-left:4px solid #3b6b86;padding:12px;border-radius:8px;font-size:13px;margin:18px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid #ccd5df;border-radius:10px;font-size:15px}
+button{border:0;border-radius:10px;padding:12px 18px;background:#17324d;color:white;font-weight:700;cursor:pointer}button:hover{opacity:.9}.secondary{background:#e8eef3;color:#17324d}
+.hidden{display:none!important}
+.app{display:none;min-height:100vh}.top{background:#17324d;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.top strong{font-size:18px}.logout{background:#fff;color:#17324d;padding:8px 12px}
+.layout{display:flex;min-height:calc(100vh - 65px)}aside{width:250px;background:#fff;border-right:1px solid #e4e7ec;padding:20px;position:sticky;top:65px;height:calc(100vh - 65px)}
+nav button{width:100%;text-align:left;margin:4px 0;background:transparent;color:#344054}nav button.active,nav button:hover{background:#edf3f7}
+main{max-width:1100px;width:100%;padding:35px;margin:auto}
+.hero{background:#fff;border-radius:20px;padding:35px;box-shadow:0 5px 20px rgba(16,24,40,.06);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 16px rgba(16,24,40,.06)}
+.progress{height:9px;background:#e6e9ee;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;width:0;background:#3b6b86;transition:.3s}
+.module{display:none}.module.active{display:block}
+.timeline{display:grid;gap:12px}.step{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:18px;cursor:pointer}.step b{color:#17324d}.detail{display:none;padding-top:10px;color:#667085}.step.open .detail{display:block}
+.choice{display:block;width:100%;text-align:left;background:#fff;color:#344054;border:1px solid #d0d5dd;margin:9px 0}.choice.correct{border-color:#2e7d32;background:#edf7ee}.choice.wrong{border-color:#c62828;background:#fff0f0}
+.result{margin-top:20px;padding:18px;border-radius:12px;background:#f1f5f9}
+.certificate{background:#fff;border:10px solid #17324d;padding:45px;text-align:center;border-radius:5px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.certificate h1{font-size:34px}.name{font-size:28px;font-weight:800;margin:25px 0}
+@media(max-width:800px){.layout{display:block}aside{width:100%;height:auto;position:static;border-right:0;border-bottom:1px solid #ddd}.grid{grid-template-columns:1fr}main{padding:20px}.top{padding:14px}.top strong{font-size:15px}}
+</style>
+</head>
+<body>
+
+<section id="login" class="login">
+  <div class="card">
+    <div class="logo">TSC</div>
+    <h1>Capacitación de Vacaciones</h1>
+    <p class="muted">Textile Sourcing Company</p>
+    <div class="demo"><b>Acceso DEMO</b><br>Usuario: 74749679<br>Contraseña: 74749679</div>
+    <label>Usuario</label>
+    <input id="user" placeholder="Ingresa tu DNI">
+    <label>Contraseña</label>
+    <input id="pass" type="password" placeholder="Ingresa tu contraseña">
+    <button style="width:100%;margin-top:18px" onclick="login()">Ingresar</button>
+    <p id="error" style="color:#c62828;font-size:13px"></p>
+  </div>
+</section>
+
+<section id="app" class="app">
+<header class="top"><strong>Textile Sourcing Company | RR. HH.</strong><button class="logout" onclick="logout()">Salir</button></header>
+<div class="layout">
+<aside>
+<nav>
+<button class="active" onclick="show('inicio',this)">Inicio</button>
+<button onclick="show('importancia',this)">1. Importancia</button>
+<button onclick="show('operativos',this)">2. Personal operativo</button>
+<button onclick="show('protocolo',this)">3. Protocolo</button>
+<button onclick="show('reglas',this)">4. Reglas</button>
+<button onclick="show('casos',this)">5. Casos prácticos</button>
+<button onclick="show('evaluacion',this)">6. Evaluación</button>
+<button onclick="show('certificado',this)">7. Certificado</button>
+</nav>
+</aside>
+<main>
+
+<section id="inicio" class="module active">
+<div class="hero">
+<h1>Mis vacaciones, mi derecho y mi responsabilidad</h1>
+<p class="muted">Aprende por qué descansar también es parte de trabajar bien.</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="progressText">0% completado</p>
+<button onclick="show('importancia')">Comenzar capacitación</button>
+</div>
+<div class="grid">
+<div class="tile"><h3>Planificación</h3><p>Solicita y coordina tus fechas con anticipación.</p></div>
+<div class="tile"><h3>Descanso</h3><p>El descanso permite recuperar energía y concentración.</p></div>
+<div class="tile"><h3>Continuidad</h3><p>Una buena programación permite organizar la cobertura del equipo.</p></div>
+</div>
+</section>
+
+<section id="importancia" class="module">
+<div class="hero"><h2>¿Por qué son importantes las vacaciones?</h2>
+<p>Las vacaciones permiten desconectarse de las actividades habituales y recuperar energía física y mental.</p>
+<div class="grid">
+<div class="tile">⚡ <b>Recuperar energía</b><p>Ayuda a retomar las actividades con mayor disposición.</p></div>
+<div class="tile">🎯 <b>Mejorar concentración</b><p>El descanso favorece la atención y reduce el cansancio acumulado.</p></div>
+<div class="tile">🛡️ <b>Favorecer la seguridad</b><p>Un trabajador descansado puede mantener mejores niveles de atención.</p></div>
+</div></div>
+<button onclick="complete('importancia');show('operativos')">Continuar</button>
+</section>
+
+<section id="operativos" class="module">
+<div class="hero"><h2>Vacaciones y personal operativo</h2>
+<h3>“En una operación, descansar también es parte de trabajar bien.”</h3>
+<p>Las actividades operativas requieren concentración, precisión, cumplimiento de procedimientos y coordinación. Planificar los descansos beneficia al trabajador y al equipo.</p>
+<div class="grid">
+<div class="tile"><h3>Sin planificación</h3><p>Acumulación de días, improvisación, falta de cobertura y sobrecarga.</p></div>
+<div class="tile"><h3>Con planificación</h3><p>Cobertura, orden, continuidad y descanso efectivo.</p></div>
+<div class="tile"><h3>Responsabilidad compartida</h3><p>Trabajador, supervisor y RR. HH. participan en una correcta programación.</p></div>
+</div></div>
+<button onclick="complete('operativos');show('protocolo')">Continuar</button>
+</section>
+
+<section id="protocolo" class="module">
+<div class="hero"><h2>Protocolo de programación y goce de vacaciones</h2><p>Haz clic en cada paso para conocer el procedimiento.</p></div>
+<div class="timeline">
+<div class="step" onclick="toggle(this)"><b>1. Revisar saldo vacacional</b><div class="detail">Consulta con RR. HH. tu periodo, días disponibles y vacaciones pendientes.</div></div>
+<div class="step" onclick="toggle(this)"><b>2. Planificar fechas</b><div class="detail">Propón fechas considerando tus necesidades y la continuidad de la operación.</div></div>
+<div class="step" onclick="toggle(this)"><b>3. Solicitar</b><div class="detail">Realiza la solicitud por el canal establecido por RR. HH., indicando inicio, término y retorno.</div></div>
+<div class="step" onclick="toggle(this)"><b>4. Revisión del supervisor</b><div class="detail">Se verifica cobertura, carga de trabajo y coordinación del equipo.</div></div>
+<div class="step" onclick="toggle(this)"><b>5. Validación de RR. HH.</b><div class="detail">RR. HH. revisa saldo, periodo, registros y programación general.</div></div>
+<div class="step" onclick="toggle(this)"><b>6. Confirmación</b><div class="detail">Se comunica formalmente la aprobación y fecha de retorno.</div></div>
+<div class="step" onclick="toggle(this)"><b>7. Registro</b><div class="detail">Se actualizan asistencia, control vacacional y documentación correspondiente.</div></div>
+<div class="step" onclick="toggle(this)"><b>8. Preparar salida</b><div class="detail">Deja pendientes identificados y coordina actividades críticas con tu supervisor.</div></div>
+<div class="step" onclick="toggle(this)"><b>9. Goce efectivo</b><div class="detail">Desconectarse también es parte del descanso. Respeta el periodo aprobado.</div></div>
+<div class="step" onclick="toggle(this)"><b>10. Retorno</b><div class="detail">Registra tu retorno y retoma tus actividades según lo coordinado.</div></div>
+</div>
+<br><button onclick="complete('protocolo');show('reglas')">Continuar</button>
+</section>
+
+<section id="reglas" class="module">
+<div class="hero"><h2>Reglas importantes</h2><div class="grid">
+<div class="tile"><h3>Primero coordina</h3><p>Luego disfruta tu descanso.</p></div>
+<div class="tile"><h3>Programa</h3><p>No te ausentes sin una programación previa.</p></div>
+<div class="tile"><h3>Cobertura</h3><p>Coordina tus pendientes con tu supervisor.</p></div>
+<div class="tile"><h3>RR. HH.</h3><p>Mantiene el control de los periodos vacacionales.</p></div>
+<div class="tile"><h3>Descansar no es faltar</h3><p>Las vacaciones son un periodo formalmente programado.</p></div>
+<div class="tile"><h3>Planificar evita problemas</h3><p>Una buena programación beneficia a todos.</p></div>
+</div></div>
+<button onclick="complete('reglas');show('casos')">Continuar</button>
+</section>
+
+<section id="casos" class="module">
+<div class="hero"><h2>Casos prácticos</h2><div id="cases"></div></div>
+<button onclick="complete('casos');show('evaluacion')">Ir a evaluación</button>
+</section>
+
+<section id="evaluacion" class="module">
+<div class="hero"><h2>Evaluación final</h2><p>Necesitas 80% para aprobar.</p><div id="quiz"></div><button onclick="grade()">Calificar evaluación</button><div id="result"></div></div>
+</section>
+
+<section id="certificado" class="module">
+<div class="certificate">
+<h1>TEXTILE SOURCING COMPANY</h1>
+<p>CERTIFICADO DE PARTICIPACIÓN</p>
+<p>Se certifica que</p>
+<div class="name">Trabajador Demo</div>
+<p>ha completado satisfactoriamente la capacitación</p>
+<h2>“Mis vacaciones, mi derecho y mi responsabilidad”</h2>
+<p id="date"></p>
+<button onclick="window.print()">Imprimir / Guardar como PDF</button>
+</div>
+</section>
+
+</main></div></section>
+
+<script>
+const completed=new Set();
+function login(){
+ const u=document.getElementById('user').value.trim(),p=document.getElementById('pass').value.trim();
+ if(u==='74749679'&&p==='74749679'){document.getElementById('login').classList.add('hidden');document.getElementById('app').style.display='block';document.getElementById('date').textContent=new Date().toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'});}
+ else document.getElementById('error').textContent='Usuario o contraseña incorrectos. Usa el acceso DEMO indicado.';
+}
+function logout(){location.reload()}
+function show(id,btn){
+ document.querySelectorAll('.module').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});update();
+}
+function complete(id){completed.add(id);update()}
+function update(){let n=Math.min(100,Math.round(completed.size/5*100));document.getElementById('bar').style.width=n+'%';document.getElementById('progressText').textContent=n+'% completado'}
+function toggle(el){el.classList.toggle('open')}
+
+const caseData=[
+['Caso 1','Juan quiere tomar vacaciones mañana pero no ha realizado ninguna solicitud.','Esperar a que RR. HH. lo autorice y coordinar antes de ausentarse.'],
+['Caso 2','María tiene muchos días pendientes pero nunca conversa con su supervisor.','Revisar su saldo y coordinar una programación con su supervisor y RR. HH.'],
+['Caso 3','Pedro es operativo y quiere tomar vacaciones durante una semana de alta producción.','Coordinar una fecha que permita organizar la cobertura sin postergar indefinidamente su descanso.']
+];
+document.getElementById('cases').innerHTML=caseData.map((c,i)=>`<div class="tile" style="margin-bottom:15px"><h3>${c[0]}</h3><p>${c[1]}</p><button class="secondary" onclick="this.nextElementSibling.classList.toggle('hidden')">Ver respuesta</button><p class="hidden"><b>Respuesta:</b> ${c[2]}</p></div>`).join('');
+
+const questions=[
+['¿Las vacaciones son un permiso?',['Sí, siempre.','No, son un descanso vacacional.','No necesitan registro.'],1],
+['¿Qué debe hacer el trabajador antes de tomar vacaciones?',['Ausentarse y avisar después.','Coordinar y realizar la solicitud correspondiente.','Solo informar a un compañero.'],1],
+['¿Quién participa en la correcta programación?',['Solo el trabajador.','Solo RR. HH.','Trabajador, supervisor y RR. HH.'],2],
+['¿Por qué es importante planificar vacaciones en puestos operativos?',['Para evitar toda ausencia.','Para organizar cobertura y continuidad.','Para eliminar el descanso.'],1],
+['¿Qué debe hacer el trabajador antes de salir?',['Dejar pendientes y actividades críticas coordinadas.','No comunicar nada.','Cambiar su fecha sin informar.'],0]
+];
+document.getElementById('quiz').innerHTML=questions.map((q,i)=>`<div class="tile" style="margin:15px 0"><h3>${i+1}. ${q[0]}</h3>${q[1].map((o,j)=>`<button class="choice" data-q="${i}" data-a="${j}" onclick="pick(this)">${o}</button>`).join('')}</div>`).join('');
+function pick(btn){document.querySelectorAll(`[data-q="${btn.dataset.q}"]`).forEach(x=>x.classList.remove('correct','wrong'));btn.classList.add('correct');}
+function grade(){
+ let score=0;
+ questions.forEach((q,i)=>{const chosen=document.querySelector(`[data-q="${i}"].correct`);if(chosen&&+chosen.dataset.a===q[2])score++;});
+ const pct=Math.round(score/questions.length*100);
+ document.getElementById('result').innerHTML=pct>=80?`<div class="result"><b>¡Felicitaciones!</b><br>Obtuviste ${pct}%. Has aprobado la capacitación. Ya puedes revisar tu certificado.</div>`:`<div class="result"><b>Aún puedes mejorar.</b><br>Obtuviste ${pct}%. Revisa los módulos y vuelve a realizar la evaluación.</div>`;
+ if(pct>=80)complete('evaluacion');
+}
+</script>
+</body>
+</html>
